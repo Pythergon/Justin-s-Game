@@ -1,10 +1,11 @@
 // Get Canvas Details
-const canvas = document.getElementById("myCanvas");
+const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
-const button = document.getElementById("myButton");
-const stopButton = document.getElementById("Stop");
+const button = document.getElementById("startButton");
+const stopButton = document.getElementById("stopButton");
+const restartButton = document.getElementById("restartButton");
 
-function getRandomInt(max) {
+function getRandomparseInt(max) {
     return Math.floor(Math.random() * max);
 }
 
@@ -104,8 +105,8 @@ class Game {
         }
 
         // Convert player world position to pixel position
-        this.player.pixelX = int(this.player.worldX * 10);
-        this.player.pixelY = int((600 - this.player.worldY * 10) - this.player.height);
+        this.player.pixelX = parseInt(this.player.worldX * 10);
+        this.player.pixelY = parseInt((600 - this.player.worldY * 10) - this.player.height);
     }
 
     render() {
@@ -231,5 +232,9 @@ button.addEventListener('click', event => {
 
 stopButton.addEventListener('click', event => {
     myGame.running = false;
-})
+});
+
+restartButton.addEventListener('click', event => {
+    myGame = null;
+});
 
